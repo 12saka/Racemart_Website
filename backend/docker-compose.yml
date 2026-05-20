@@ -1,0 +1,12 @@
+services:
+  api:
+    build: .
+    container_name: racemart-api
+    ports:
+      - "4000:4000"
+    env_file:
+      - .env
+    volumes:
+      - ./uploads:/app/uploads
+      - ./logs:/app/logs
+    restart: unless-stopped
